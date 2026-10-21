@@ -1,0 +1,12 @@
+node_modules
+.expo
+apps/admin/android/
+apps/client/android/
+.next
+.turbo
+coverage
+dist
+test-results
+playwright-report
+*.tsbuildinfo
+output
