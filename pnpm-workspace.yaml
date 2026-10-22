@@ -1,0 +1,12 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+onlyBuiltDependencies:
+  - "esbuild"
+  - "unrs-resolver"
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+overrides:
+  js-yaml@3: 3.15.2
+  smol-toml: 1.9.1

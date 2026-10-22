@@ -1,0 +1,32 @@
+{
+  "name": "@uvse/studio",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3002",
+    "build": "next build",
+    "start": "next start --port 3002",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "legal:seed": "tsx ../../scripts/seed-legal-documents.ts",
+    "legal:hash": "tsx ../../scripts/recalculate-legal-hash.ts"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.9.0",
+    "@portabletext/markdown": "^1.2.0",
+    "@sanity/icons": "^5.2.3",
+    "@sanity/vision": "^6.17.0",
+    "next": "^16.3.8",
+    "next-sanity": "^13.3.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sanity": "^6.17.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.8",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

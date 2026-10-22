@@ -1,0 +1,21 @@
+:root {
+  --color-background: #f4f8f7;
+  --color-surface: #ffffff;
+  --color-text: #12343a;
+  --color-muted: #49656a;
+  --color-border: #c6d7d8;
+  --color-accent: #164e58;
+  --color-accent-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0d1d21;
+    --color-surface: #15292e;
+    --color-text: #f2f8f7;
+    --color-muted: #c0d2d4;
+    --color-border: #365157;
+    --color-accent: #b2e9dd;
+    --color-accent-text: #0d1d21;
+  }
+}
