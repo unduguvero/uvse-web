@@ -10,3 +10,4 @@ allowBuilds:
 overrides:
   js-yaml@3: 3.15.2
   smol-toml: 1.9.1
+  "uuid@10": 11.1.1
