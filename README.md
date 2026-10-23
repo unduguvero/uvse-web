@@ -35,6 +35,12 @@ server-side `SANITY_STUDIO_API_TOKEN`. Keep that token out of browser bundles,
 mobile apps, logs, and committed environment files. The API token must only
 have the minimum dataset permissions needed by the specific script.
 
+Generate ignored app-local `.env.local` files from
+`assets/credentials/dev.env` and `assets/credentials/credentials.json` by
+running `python3 assets/credentials/generate_env.py` from the workspace root.
+The Studio's legal seed/hash commands load its generated `.env.local`; see
+`../assets/credentials/README.md` for source synchronization and secret handling.
+
 The configured Sanity dataset must be private. Sanity's asset CDN can serve
 asset bytes publicly even for private datasets, so privacy is not enforced by
 dataset ACL alone: the backend encrypts identity images and consent PDFs before
