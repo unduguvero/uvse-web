@@ -98,3 +98,11 @@ formally risk-accepted.
 See the backend
 [Sanity onboarding runbook](../undugufcms/docs/operations/SANITY_ONBOARDING.md)
 for secret setup, asset handling, retry behavior, and deployment gates.
+
+## FastAPI transition — UVSE API
+
+The new [uvse-api](https://github.com/miannilisso/uvse-api) is the **migration target**, not yet the source of truth for account, finance, membership, consent or authentication operations. The existing Django backend remains authoritative until individual operations pass parity and authorization tests.
+
+This workspace already contains distinct `apps/admin` and `apps/client` Next.js shells and a Sanity Studio. They remain separate applications. Do not merge their sessions or infer permissions from frontend route selection.
+
+Each web app offers a server-side, read-only `GET /api/platform-health` bridge to the new API's process liveness endpoint. Set `UVSE_API_INTERNAL_URL` **on the Next.js server only** to enable that check. It does not implement authentication or imply that the database or business endpoints are ready. See [backend integration plan](docs/architecture/backend-integration.md).
