@@ -1,7 +1,8 @@
 # Undugu Vero Social Ecosystem Web
 
-`uvse-web` is the independent pnpm/Turborepo workspace for the authenticated
-Admin and Client web apps and Sanity Studio. FastAPI owns identity, sessions,
+`uvse-web` is the independent pnpm/Turborepo workspace for planned Admin and
+Client web apps and Sanity Studio. The Admin/Client shells do not implement
+authentication or business flows. FastAPI owns identity, sessions,
 authorization, onboarding, consent evidence and audit records. Sanity manages
 legal content and is not the authoritative store for user consent or avatars.
 Web parity is deferred from the first mobile-only production launch; retain
