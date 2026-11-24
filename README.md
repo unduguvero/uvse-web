@@ -100,9 +100,9 @@ formally risk-accepted.
 
 See the [mobile onboarding and approved legal publication requirements](https://github.com/unduguvero/uvse/blob/main/docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md) together with the current Studio and FastAPI source. The deprecated `undugufcms` runbook is historical reference only and must not be used to configure active services.
 
-## FastAPI transition — UVSE API
+## Backend ownership — FastAPI
 
-The [uvse-api](https://github.com/unduguvero/uvse-api) FastAPI service is the authority for account, finance, membership, consent and authentication operations. The deprecated Django runtime is not an active UVSE dependency.
+The [uvse-api](https://github.com/unduguvero/uvse-api) FastAPI service is the designated backend authority for UVSE. Its repository documentation and domain registry distinguish implemented contracts from planned or unavailable domains; source presence does not establish production readiness. The deprecated Django runtime is not an active UVSE dependency.
 
 This workspace already contains distinct `apps/admin` and `apps/client` Next.js shells and a Sanity Studio. They remain separate applications. Do not merge their sessions or infer permissions from frontend route selection.
 
