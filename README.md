@@ -1,9 +1,11 @@
 # Undugu Vero Social Ecosystem Web
 
-`uvse-web` is the independent pnpm/Turborepo workspace for the future
-authenticated Admin and Client web apps and the Sanity Studio. Django remains
-the system of record for accounts, profile data, authorization, onboarding,
-consent events, and audit records.
+`uvse-web` is the independent pnpm/Turborepo workspace for the authenticated
+Admin and Client web apps and Sanity Studio. FastAPI owns identity, sessions,
+authorization, onboarding, consent evidence and audit records. Sanity manages
+legal content and is not the authoritative store for user consent or avatars.
+Web parity is deferred from the first mobile-only production launch; retain
+only legal publishing work that is essential to mobile onboarding.
 
 ## Workspace
 
@@ -18,11 +20,12 @@ consent events, and audit records.
 
 ## Local development
 
-Use Node.js 24.x and the pnpm version pinned in `package.json`:
+Use Node.js 24.22.3 from `.nvmrc` and pnpm 12.21.0 from `package.json`:
 
 ```bash
+fnm use "$(cat .nvmrc)"
 corepack enable
-pnpm install --frozen-lockfile
+corepack pnpm install --frozen-lockfile
 pnpm --filter @uvse/studio dev
 pnpm --filter @uvse/admin dev
 pnpm --filter @uvse/client dev
@@ -95,14 +98,12 @@ overrides; the configured registry has no patched `braces` 3.x release, and
 workspace as release-cleared until the remaining findings are resolved or
 formally risk-accepted.
 
-See the backend
-[Sanity onboarding runbook](../undugufcms/docs/operations/SANITY_ONBOARDING.md)
-for secret setup, asset handling, retry behavior, and deployment gates.
+See the [mobile onboarding and approved legal publication requirements](https://github.com/unduguvero/uvse/blob/main/docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md) together with the current Studio and FastAPI source. The deprecated `undugufcms` runbook is historical reference only and must not be used to configure active services.
 
 ## FastAPI transition — UVSE API
 
-The new [uvse-api](https://github.com/miannilisso/uvse-api) is the **migration target**, not yet the source of truth for account, finance, membership, consent or authentication operations. The existing Django backend remains authoritative until individual operations pass parity and authorization tests.
+The [uvse-api](https://github.com/unduguvero/uvse-api) FastAPI service is the authority for account, finance, membership, consent and authentication operations. The deprecated Django runtime is not an active UVSE dependency.
 
 This workspace already contains distinct `apps/admin` and `apps/client` Next.js shells and a Sanity Studio. They remain separate applications. Do not merge their sessions or infer permissions from frontend route selection.
 
-Each web app offers a server-side, read-only `GET /api/platform-health` bridge to the new API's process liveness endpoint. Set `UVSE_API_INTERNAL_URL` **on the Next.js server only** to enable that check. It does not implement authentication or imply that the database or business endpoints are ready. See [backend integration plan](docs/architecture/backend-integration.md).
+Each web app offers a server-side, read-only `GET /api/platform-health` bridge to FastAPI's process liveness endpoint. Set `UVSE_API_INTERNAL_URL` **on the Next.js server only** to enable that check. It does not implement authentication or imply that the database or business endpoints are ready. See [backend integration plan](docs/architecture/backend-integration.md).
