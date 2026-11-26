@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Undugu Vero Studio",
     short_name: "UVSE Studio",
     description: "Content management workspace for Undugu Vero.",
-    start_url: "/",
+    start_url: "/studio",
     scope: "/",
     display: "standalone",
     background_color: "#f4f8f7",

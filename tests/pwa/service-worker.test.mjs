@@ -135,3 +135,8 @@ for (const { appId, appPath } of apps) {
     ]);
   });
 }
+
+test("UVSE Studio install manifest opens the mounted Studio route", async () => {
+  const manifest = await readFile("apps/studio/app/manifest.ts", "utf8");
+  assert.match(manifest, /start_url:\s*"\/studio"/);
+});
