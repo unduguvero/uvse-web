@@ -2,9 +2,9 @@
   "name": "@uvse/client-web",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3001",
+    "dev": "next dev --port 3101",
     "build": "next build",
-    "start": "next start --port 3001",
+    "start": "next start --port 3101",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit"
   },
