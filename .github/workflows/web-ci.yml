@@ -1,7 +1,22 @@
 name: UVSE Web CI
 
 on:
+  pull_request:
+    branches:
+      - develop
+      - staging
+      - main
+      - 'release/**'
+      - 'release-candidate/**'
+      - 'hotfix/**'
   push:
+    branches:
+      - develop
+      - staging
+      - main
+      - 'release/**'
+      - 'release-candidate/**'
+      - 'hotfix/**'
   workflow_dispatch:
     inputs:
       candidate:
@@ -15,7 +30,7 @@ permissions:
 
 concurrency:
   group: uvse-web-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  cancel-in-progress: true
 
 jobs:
   web-quality:
