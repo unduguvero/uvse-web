@@ -80,7 +80,22 @@ documents and checks the Portable Text hash before returning them.
 pnpm lint
 pnpm typecheck
 pnpm build
+pnpm test:pwa
 ```
+
+Admin, Client, and Studio each have an app-specific manifest, install controls,
+and isolated offline fallback. The service worker caches only the static
+offline notice; it never caches API, authenticated, KYC, payment, or private
+Studio content and never queues mutations. Offline state blocks app content
+until connectivity returns. Updates require explicit user activation and do
+not force a page reload.
+
+Set `NEXT_PUBLIC_APP_ENV` and `NEXT_PUBLIC_RELEASE_ID` to safe, non-secret
+identifiers when building each environment. Production builds without both
+identifiers disable service-worker registration. These public values are not
+credentials. Studio content is always online-only. Installability requires
+HTTPS except on trusted localhost; this does not establish hosting HTTPS,
+rollback, device, or production acceptance.
 
 The Studio is part of the Next.js application and is deployed with the
 `@uvse/studio` app. Production onboarding also requires a private Sanity
@@ -90,14 +105,15 @@ and verified outbound email configuration. Missing signing or storage
 configuration fails closed; a successful local build is not evidence of a
 live Sanity deployment or production readiness.
 
-The production dependency audit currently remains blocked by one high
-`braces` and one moderate `uuid` advisory in transitive Sanity CLI dependencies.
-The compatible `js-yaml` and `smol-toml` releases are pinned through workspace
-overrides; the configured registry has no patched `braces` 3.x release, and
-`uuid` 11 would be a major override for the dependent package. Re-run
-`pnpm audit --prod` after upstream releases are available and do not treat this
-workspace as release-cleared until the remaining findings are resolved or
-formally risk-accepted.
+The production audit exposed eight `undici@7.29.1` advisories through
+`@module-federation/dts-plugin`, whose published dependency is pinned to that
+version. The workspace overrides only that transitive edge to patched
+`undici@7.30.1`, a compatible 7.x update. One moderate `minimatch@10.2.6`
+advisory remains through the Sanity CLI dependency tree; its published fix is
+`minimatch` 11, a major-version change that needs upstream compatibility
+review. Re-run `pnpm audit --prod` after upstream releases are available and do
+not treat this workspace as release-cleared until remaining findings are
+resolved or formally risk-accepted.
 
 See the [mobile onboarding and approved legal publication requirements](https://github.com/unduguvero/uvse/blob/main/docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md) together with the current Studio and FastAPI source. The deprecated `undugufcms` runbook is historical reference only and must not be used to configure active services.
 
