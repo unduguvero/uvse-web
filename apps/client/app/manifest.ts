@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Undugu Vero Member Workspace",
-    short_name: "UVSE Client",
+    name: "Undugu Vero",
+    short_name: "UVSE",
     description: "Member workspace for Undugu Vero.",
     start_url: "/",
     scope: "/",

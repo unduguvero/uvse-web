@@ -4,12 +4,12 @@ import "@uvse/pwa-runtime/styles.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Undugu Vero Client",
-  description: "Undugu Vero client workspace.",
-  applicationName: "UVSE Client",
+  title: "Undugu Vero",
+  description: "Member workspace for Undugu Vero.",
+  applicationName: "UVSE",
   appleWebApp: {
     capable: true,
-    title: "UVSE Client",
+    title: "UVSE",
     statusBarStyle: "default",
   },
 };

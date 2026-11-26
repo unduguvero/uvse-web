@@ -140,3 +140,16 @@ test("UVSE Studio install manifest opens the mounted Studio route", async () => 
   const manifest = await readFile("apps/studio/app/manifest.ts", "utf8");
   assert.match(manifest, /start_url:\s*"\/studio"/);
 });
+
+test("UVSE Client PWA metadata uses the approved product identity", async () => {
+  const [manifest, layout] = await Promise.all([
+    readFile("apps/client/app/manifest.ts", "utf8"),
+    readFile("apps/client/app/layout.tsx", "utf8"),
+  ]);
+  assert.match(manifest, /name:\s*"Undugu Vero"/);
+  assert.match(manifest, /short_name:\s*"UVSE"/);
+  assert.match(layout, /title:\s*"Undugu Vero"/);
+  assert.match(layout, /applicationName:\s*"UVSE"/);
+  assert.match(layout, /title:\s*"UVSE"/);
+  assert.doesNotMatch(`${manifest}\n${layout}`, /Undugu Vero Client|UVSE Client/);
+});
