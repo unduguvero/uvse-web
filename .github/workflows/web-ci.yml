@@ -70,6 +70,8 @@ jobs:
         run: |
           pnpm lint
           pnpm typecheck
+      - name: Test PWA service-worker policy
+        run: pnpm test:pwa
       - name: Test scoped Studio legal and KYC proxy contracts
         run: |
           pnpm --filter @uvse/studio legal:test
