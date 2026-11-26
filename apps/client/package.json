@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@uvse/design-tokens": "workspace:*",
-    "next": "^16.3.8",
+    "@uvse/pwa-runtime": "workspace:*",
+    "next": "^16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
@@ -18,7 +19,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.3.8",
+    "eslint-config-next": "^16.4.6",
     "typescript": "^5.9.3"
   }
 }

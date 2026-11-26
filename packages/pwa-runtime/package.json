@@ -1,0 +1,12 @@
+{
+  "name": "@uvse/pwa-runtime",
+  "private": true,
+  "version": "0.1.0",
+  "exports": {
+    ".": "./src/pwa-runtime.tsx",
+    "./styles.css": "./src/pwa-runtime.css"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

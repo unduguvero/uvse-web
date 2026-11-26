@@ -80,7 +80,22 @@ documents and checks the Portable Text hash before returning them.
 pnpm lint
 pnpm typecheck
 pnpm build
+pnpm test:pwa
 ```
+
+Admin, Client, and Studio each have an app-specific manifest, install controls,
+and isolated offline fallback. The service worker caches only the static
+offline notice; it never caches API, authenticated, KYC, payment, or private
+Studio content and never queues mutations. Offline state blocks app content
+until connectivity returns. Updates require explicit user activation and do
+not force a page reload.
+
+Set `NEXT_PUBLIC_APP_ENV` and `NEXT_PUBLIC_RELEASE_ID` to safe, non-secret
+identifiers when building each environment. Production builds without both
+identifiers disable service-worker registration. These public values are not
+credentials. Studio content is always online-only. Installability requires
+HTTPS except on trusted localhost; this does not establish hosting HTTPS,
+rollback, device, or production acceptance.
 
 The Studio is part of the Next.js application and is deployed with the
 `@uvse/studio` app. Production onboarding also requires a private Sanity
