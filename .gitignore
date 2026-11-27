@@ -13,3 +13,7 @@ test-results
 playwright-report
 *.tsbuildinfo
 output
+
+# Local Git worktrees
+
+/.worktrees/
