@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@uvse/design-tokens": "workspace:*",
-    "next": "^16.3.8",
+    "@uvse/web-kyc": "workspace:*",
+    "next": "16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

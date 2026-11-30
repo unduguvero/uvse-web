@@ -9,6 +9,7 @@
     "dev": "turbo run dev --parallel",
     "build": "turbo run build",
     "lint": "turbo run lint",
+    "kyc:test": "node --test packages/web-kyc/server.test.mjs",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {

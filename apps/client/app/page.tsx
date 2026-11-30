@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function HomePage() {
   return (
@@ -13,13 +14,8 @@ export default function HomePage() {
         />
         <p className="eyebrow">Undugu Vero Social Ecosystem</p>
         <h1 id="page-title">Member workspace</h1>
-        <p>
-          The member web experience is being prepared. Continue using the
-          Undugu mobile application for your account and group services.
-        </p>
-        <p className="status" role="status">
-          Web migration in progress
-        </p>
+        <p>Manage your personal details and identity verification.</p>
+        <Link className="flow-link" href="/profile">Profile and settings</Link>
       </section>
     </main>
   );

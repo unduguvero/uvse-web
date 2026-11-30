@@ -10,7 +10,7 @@
 
 ## Transition contract
 
-FastAPI is the designated backend authority for UVSE operations. The legacy Django runtime is retired and is not an active fallback. Do not wire Web Admin/Client sign-in or business flows to planned or empty API stubs; Web feature parity is deferred under the mobile-only first-release scope, and production remains NO-GO.
+FastAPI is the designated backend authority for UVSE operations. The Web scope covers returning-user profiles and identity verification. Signup, activation and other first-release business areas remain in the Mobile applications.
 
 Any future Web authentication integration must use an implemented, reviewed FastAPI contract with server-defined audience and scope. Do not preserve or route through retired Django contracts. Never infer audience or user permissions from the web app URL, UI visibility, local browser state or user-supplied role headers.
 
@@ -27,12 +27,11 @@ Configure UVSE_API_INTERNAL_URL as a **server-side only** environment variable, 
 
 The route requests only GET /health/live from UVSE API and returns a minimal reachable/unavailable status. It does not forward credentials, leak the upstream URL, expose personal information or claim database readiness. An unavailable or unconfigured backend produces HTTP 503. Do not expose a general purpose URL proxy or use NEXT_PUBLIC_ for service secrets.
 
-## Future integration
+## Profile and reviewer routes
 
-1. Generate versioned TypeScript clients from approved backend OpenAPI output with checked-in contract snapshots.
-2. Create separate server-side Admin and Client BFF authentication/session flows with secure cookies and CSRF protection for state changes.
-3. Apply scoped policy checks on the FastAPI side; Next.js BFFs only reduce token exposure, they are not the final authorization authority.
-4. If Web integration is resumed, connect one approved FastAPI endpoint at a time and verify its authorization, privacy and failure behavior before expanding the scope.
-5. Verify production CORS, app session boundaries, cookies, privacy, retry behavior, and backend rollback before routing live traffic.
+- Client `/profile` and `/settings` use active Client business sessions for profile, avatar and KYC. Avatar changes request the current owner revision with `GET /api/v1/client/profile/avatar`. The account address comes from the signed-in profile. Existing Mobile setup remains responsible for invitation proof, legal consent, email verification and activation.
+- Admin `/kyc` fetches the current Admin business session from FastAPI. The queue uses only the organization in that response and requires `kyc.review`. FastAPI independently authorizes each queue request, document and case decision. The browser opens document bytes through a noncacheable authenticated bridge. Manual KRA checks take place through the official checker and the reviewer records their result in Admin Web.
+- Next.js uses an allowlisted bridge and the exact configured HTTPS origin for request checks. A host-only, HttpOnly, SameSite Strict session cookie uses encryption authenticated to the app origin and audience. Only the Next.js server can recover the FastAPI credential. Login challenge and proof credentials are sealed the same way. Business sessions expire when the FastAPI access credential expires and sign-out calls FastAPI revocation.
+- Configure `UVSE_API_INTERNAL_URL`, app-specific `UVSE_WEB_ORIGIN`, and a distinct private `UVSE_WEB_FLOW_KEY` per app. HTTP is allowed for loopback development. Private KYC material uses the backend's authorized storage and review path. Sanity Studio handles legal editorial work.
 
-The Web Admin/Client apps do not implement FastAPI-backed finance, onboarding or login flows. The Studio's separate, narrowly scoped integrations do not establish Web feature parity or production acceptance.
+Run `pnpm kyc:test`, `pnpm lint`, `pnpm typecheck`, and `pnpm build` with the pinned toolchain. Production acceptance requires authenticated scoped journeys against the exact deployed API and authorized private storage configuration.
