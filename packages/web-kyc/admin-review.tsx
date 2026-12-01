@@ -8,14 +8,64 @@ import { Workspace } from "./workspace";
 
 type Case = { subject_id: string; status: KycState["status"]; updated_at: string; document_count: number };
 type Details = KycState & { national_id_number: string | null; passport_number: string | null; kra_pin: string | null };
+type ReviewScope = { id: string; name: string };
+type ReviewScopePage = { organizations: ReviewScope[]; next_cursor: string | null };
 
 const KRA_PIN_CHECKER = "https://itax.kra.go.ke/KRA-Portal/pinChecker.htm?actionCode=loadPage";
 
 export function AdminReview() {
-  return <Workspace>{session => session.can_review ? <Queue /> : <p role="status">This workspace has no KYC review permission.</p>}</Workspace>;
+  return <Workspace>{session => session.can_review ? <ScopedReview workspaceName={session.organization_name} /> :
+    <p role="status">This workspace has no KYC review permission.</p>}</Workspace>;
 }
 
-function Queue() {
+function ScopedReview({ workspaceName }: { workspaceName: string | null }) {
+  const [page, setPage] = useState<ReviewScopePage>();
+  const [organization, setOrganization] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [problem, setProblem] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void flow<ReviewScopePage>("queue/scopes", { signal: controller.signal }).then(
+      result => { if (!controller.signal.aborted) setPage(result); },
+      error => { if (!controller.signal.aborted) setProblem(errorMessage(error)); },
+    );
+    return () => controller.abort();
+  }, []);
+
+  async function loadScopes() {
+    setLoading(true);
+    setProblem("");
+    try {
+      const cursor = page?.next_cursor;
+      const result = await flow<ReviewScopePage>(cursor ? `queue/scopes?cursor=${cursor}` : "queue/scopes");
+      setPage({ organizations: [...(page?.organizations ?? []), ...result.organizations], next_cursor: result.next_cursor });
+    } catch (error) {
+      setProblem(errorMessage(error));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return <>
+    {page && (page.organizations.length > 0 || page.next_cursor) &&
+      <div className="flow-form">
+        <label>Review organization
+          <select value={organization} onChange={event => setOrganization(event.target.value)}>
+            <option value="">{workspaceName ?? "Current workspace"}</option>
+            {page.organizations.map(scope => <option key={scope.id} value={scope.id}>{scope.name}</option>)}
+          </select>
+        </label>
+      </div>}
+    {problem && <p role="alert">Could not load review organizations. {problem}</p>}
+    {(page?.next_cursor || problem) && <button type="button" className="flow-secondary" disabled={loading} onClick={() => void loadScopes()}>
+      {problem ? "Retry loading organizations" : "Load more organizations"}
+    </button>}
+    <Queue key={organization} organization={organization} />
+  </>;
+}
+
+function Queue({ organization }: { organization: string }) {
   const [cases, setCases] = useState<Case[]>();
   const [selected, setSelected] = useState<string>();
   const [details, setDetails] = useState<Details>();
@@ -23,15 +73,16 @@ function Queue() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function refresh() { setCases((await flow<{ cases: Case[] }>("queue")).cases); }
+  const queuePath = organization ? `queue?organization_id=${organization}` : "queue";
+  async function refresh() { setCases((await flow<{ cases: Case[] }>(queuePath)).cases); }
   useEffect(() => {
     const controller = new AbortController();
-    void flow<{ cases: Case[] }>("queue", { signal: controller.signal }).then(
+    void flow<{ cases: Case[] }>(queuePath, { signal: controller.signal }).then(
       result => setCases(result.cases),
       error => { if (!controller.signal.aborted) setError(errorMessage(error)); },
     );
     return () => controller.abort();
-  }, []);
+  }, [queuePath]);
 
   async function change(action: () => Promise<void>) {
     setBusy(true);
@@ -76,7 +127,7 @@ function Queue() {
     {error && <p role="alert">{error}</p>}
     {notice && <p role="status">{notice}</p>}
     {!cases && !error && <p role="status">Loading cases…</p>}
-    {cases?.length === 0 && <p>No pending cases in this workspace.</p>}
+    {cases?.length === 0 && <p>No pending cases in this organization.</p>}
     <ul className="flow-list">
       {cases?.map(item => <li key={item.subject_id} className="flow-toolbar">
         <span>Case {item.subject_id.slice(0, 8)} · {item.document_count} {item.document_count === 1 ? "document" : "documents"}<br />

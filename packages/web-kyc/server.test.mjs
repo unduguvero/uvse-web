@@ -75,9 +75,8 @@ test("browser login hides challenge, proof, access and refresh credentials and b
   assert.equal((await handle("client", "kyc", { cookie: rebranded }, forbiddenFetch)).status, 401);
 });
 
-test("review queue uses authenticated organization, never caller scope", async () => {
+test("review queue defaults to the authenticated organization and requires review capability", async () => {
   const cookie = await login();
-  assert.equal((await handle("admin", `queue?organization_id=${subject}`, { cookie }, forbiddenFetch)).status, 400);
   const paths = [];
   const response = await handle("admin", "queue", { cookie }, async (target, init) => {
     paths.push(target.pathname + target.search);
@@ -94,6 +93,53 @@ test("review queue uses authenticated organization, never caller scope", async (
   });
   assert.equal(denied.status, 403);
   assert.equal(calls, 1);
+});
+
+test("reviewers can load scoped directory pages and request a descendant queue", async () => {
+  const cookie = await login();
+  const path = `queue/scopes?cursor=${scope}`;
+  const response = await handle("admin", path, { cookie }, async (target, init) => {
+    if (target.pathname === "/api/v1/auth/session") return reviewer();
+    assert.equal(target.pathname + target.search, `/api/v1/admin/community?cursor=${scope}`);
+    assert.equal(new Headers(init.headers).get("Authorization"), `Bearer ${bearer}`);
+    return Response.json({
+      organizations: [{ id: subject, name: "Fixture KYC group", kind: "group", contact_email: "private@example.test" }],
+      next_cursor: asset,
+    });
+  });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Cache-Control"), "private, no-store");
+  assert.deepEqual(await response.json(), {
+    organizations: [{ id: subject, name: "Fixture KYC group" }], next_cursor: asset,
+  });
+  const queue = await handle("admin", `queue?organization_id=${subject}`, { cookie }, async target => {
+    if (target.pathname === "/api/v1/auth/session") return reviewer();
+    assert.equal(target.pathname + target.search, `/api/v1/admin/kyc/pending?organization_id=${subject}`);
+    return Response.json({ cases: [{ subject_id: asset }] });
+  });
+  assert.equal(queue.status, 200);
+  assert.deepEqual(await queue.json(), { cases: [{ subject_id: asset }] });
+});
+
+test("scope overrides retain FastAPI authorization and reject malformed query input", async () => {
+  const cookie = await login();
+  const denied = await handle("admin", `queue?organization_id=${subject}`, { cookie }, async target => {
+    if (target.pathname === "/api/v1/auth/session") return reviewer();
+    assert.equal(target.pathname + target.search, `/api/v1/admin/kyc/pending?organization_id=${subject}`);
+    return Response.json({ message: "private upstream error" }, { status: 403 });
+  });
+  assert.equal(denied.status, 403);
+  assert.doesNotMatch(await denied.text(), /private upstream error/);
+  for (const path of ["queue?organization_id=bad", `queue?organization_id=${scope}&organization_id=${subject}`,
+    "queue?limit=100", "queue/scopes?cursor=bad", `queue/scopes?cursor=${scope}&limit=100`]) {
+    assert.equal((await handle("admin", path, { cookie }, forbiddenFetch)).status, 400);
+  }
+  assert.equal((await handle("client", "queue/scopes", {}, forbiddenFetch)).status, 404);
+  const withoutCapability = await handle("admin", "queue/scopes", { cookie }, async target => {
+    assert.equal(target.pathname, "/api/v1/auth/session");
+    return Response.json({ audience: "admin", capabilities: [], organization_id: scope });
+  });
+  assert.equal(withoutCapability.status, 403);
 });
 
 test("same-origin document viewing redacts all storage-specific headers", async () => {

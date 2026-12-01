@@ -274,13 +274,30 @@ export async function handleFlowRequest(request: Request, parts: readonly string
       return new Response(null, { status: 204, headers });
     }
 
-    if (method === "GET" && (path === "session" || (audience === "admin" && path === "queue"))) {
-      validateQuery(query);
+    if (method === "GET" && (path === "session" || (audience === "admin" && ["queue", "queue/scopes"].includes(path)))) {
+      const queryKey = path === "queue/scopes" ? "cursor" : "organization_id";
+      const value = query.get(queryKey);
+      if (query.size && (path === "session" || query.size !== 1 || value === null || !UUID.test(value))) {
+        throw new Rejected(400);
+      }
       const { token } = cookie.read(request, "business");
       const { reviewScope, name } = await session(token);
       if (path === "session") return Response.json({ can_review: reviewScope !== null, organization_name: name }, { headers });
       if (!reviewScope) throw new Rejected(403);
-      const queue = await call(`admin/kyc/pending?organization_id=${reviewScope}`, "", undefined, token);
+      if (path === "queue/scopes") {
+        const listing = await call(`admin/community${value ? `?cursor=${value}` : ""}`, "", undefined, token);
+        const { organizations, next_cursor } = record(await listing.json());
+        if (!Array.isArray(organizations) || (next_cursor !== null && (typeof next_cursor !== "string" || !UUID.test(next_cursor)))) {
+          throw new Rejected(502);
+        }
+        const options = organizations.flatMap(item => {
+          const { id, name } = record(item);
+          if (typeof id !== "string" || !UUID.test(id) || typeof name !== "string") throw new Rejected(502);
+          return id === reviewScope ? [] : [{ id, name }];
+        });
+        return Response.json({ organizations: options, next_cursor }, { headers });
+      }
+      const queue = await call(`admin/kyc/pending?organization_id=${value ?? reviewScope}`, "", undefined, token);
       return Response.json(await queue.json(), { headers });
     }
 
