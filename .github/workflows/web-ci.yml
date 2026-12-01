@@ -72,10 +72,10 @@ jobs:
           pnpm typecheck
       - name: Test PWA service-worker policy
         run: pnpm test:pwa
-      - name: Test scoped Studio legal and KYC proxy contracts
+      - name: Test Studio legal publication and scoped Web KYC contracts
         run: |
           pnpm --filter @uvse/studio legal:test
-          pnpm --filter @uvse/studio kyc:test
+          pnpm kyc:test
       - name: Build all web applications for a candidate
         if: github.event_name == 'workflow_dispatch' && inputs.candidate
         run: pnpm build
