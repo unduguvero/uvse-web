@@ -1,4 +1,5 @@
 @import "@uvse/design-tokens/tokens.css";
+@import "@uvse/web-kyc/styles.css";
 
 :root {
   color-scheme: light dark;

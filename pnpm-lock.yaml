@@ -211,6 +211,9 @@ importers:
       '@uvse/pwa-runtime':
         specifier: workspace:*
         version: link:../../packages/pwa-runtime
+      '@uvse/web-kyc':
+        specifier: workspace:*
+        version: link:../../packages/web-kyc
       next:
         specifier: ^16.4.6
         version: 16.4.6(@babel/core@7.29.7(supports-color@8.1.1))(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -245,6 +248,9 @@ importers:
       '@uvse/pwa-runtime':
         specifier: workspace:*
         version: link:../../packages/pwa-runtime
+      '@uvse/web-kyc':
+        specifier: workspace:*
+        version: link:../../packages/web-kyc
       next:
         specifier: ^16.4.6
         version: 16.4.6(@babel/core@7.29.7(supports-color@8.1.1))(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -329,6 +335,12 @@ importers:
     dependencies:
       react:
         specifier: ^19.0.0
+        version: 19.3.1
+
+  packages/web-kyc:
+    dependencies:
+      react:
+        specifier: ^19.3.0
         version: 19.3.1
 
 packages:

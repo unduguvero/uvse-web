@@ -11,6 +11,7 @@
   "dependencies": {
     "@uvse/design-tokens": "workspace:*",
     "@uvse/pwa-runtime": "workspace:*",
+    "@uvse/web-kyc": "workspace:*",
     "next": "^16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"

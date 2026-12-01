@@ -10,7 +10,8 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
-    "test:pwa": "node --test tests/pwa/*.test.mjs"
+    "test:pwa": "node --test tests/pwa/*.test.mjs",
+    "kyc:test": "node --test packages/web-kyc/server.test.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.1",
