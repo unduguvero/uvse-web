@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#164e58" />
+    <title>Offline — UVSE Client</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #12343a;
+        background: #f4f8f7;
+      }
+
+      body {
+        box-sizing: border-box;
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: max(1.5rem, env(safe-area-inset-top))
+          max(1.5rem, env(safe-area-inset-right))
+          max(1.5rem, env(safe-area-inset-bottom))
+          max(1.5rem, env(safe-area-inset-left));
+        place-items: center;
+      }
+
+      main {
+        width: min(100%, 34rem);
+        border: 1px solid #c6d7d8;
+        border-radius: 1rem;
+        background: #fff;
+        padding: clamp(1.5rem, 6vw, 3rem);
+      }
+
+      h1 {
+        margin: 0.5rem 0;
+        font-size: clamp(2rem, 8vw, 3rem);
+        line-height: 1.1;
+      }
+
+      p {
+        line-height: 1.6;
+      }
+
+      .eyebrow {
+        color: #164e58;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-labelledby="offline-title">
+      <p class="eyebrow">Connection unavailable</p>
+      <h1 id="offline-title">You are offline</h1>
+      <p>
+        Reconnect before continuing. Actions and information are not available
+        or saved while offline.
+      </p>
+    </main>
+  </body>
+</html>

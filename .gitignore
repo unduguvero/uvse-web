@@ -1,4 +1,5 @@
 node_modules
+.worktrees/
 .env
 .env.*
 !.env.example
@@ -13,7 +14,4 @@ test-results
 playwright-report
 *.tsbuildinfo
 output
-
-# Local Git worktrees
-
 /.worktrees/
