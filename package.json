@@ -9,14 +9,16 @@
     "dev": "turbo run dev --parallel",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "test:pwa": "node --test tests/pwa/*.test.mjs",
+    "kyc:test": "node --test packages/web-kyc/server.test.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.3.8",
+    "eslint-config-next": "^16.4.6",
     "turbo": "^2.11.7",
     "typescript": "^5.9.3"
   }

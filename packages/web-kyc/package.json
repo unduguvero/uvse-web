@@ -1,0 +1,18 @@
+{
+  "name": "@uvse/web-kyc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --max-warnings=0 --rule '@next/next/no-html-link-for-pages: off'"
+  },
+  "exports": {
+    "./admin-review": "./admin-review.tsx",
+    "./client-profile": "./client-profile.tsx",
+    "./server": "./server.ts",
+    "./styles.css": "./styles.css"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
+  }
+}

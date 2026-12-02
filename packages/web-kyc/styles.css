@@ -1,0 +1,87 @@
+.workspace.flow-page {
+  align-items: flex-start;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.flow-section {
+  border-top: 1px solid var(--color-border);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+.flow-section p, .flow-section time {
+  line-height: 1.45;
+}
+
+.flow-form, .flow-form label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.flow-form {
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+.flow-form input:not([type="checkbox"]), .flow-form select {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  width: 100%;
+}
+
+.flow-form input:disabled {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.flow-form .flow-check, .flow-actions, .flow-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.flow-toolbar {
+  justify-content: space-between;
+}
+
+.flow-page button, .flow-link {
+  background: var(--color-accent);
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  color: var(--color-accent-text);
+  display: inline-block;
+  font: inherit;
+  font-weight: 650;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.flow-page button.flow-secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.flow-page button:disabled { opacity: 0.65; }
+.flow-page :focus-visible, .flow-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.flow-page a:not(.flow-link) { color: inherit; text-underline-offset: 0.2em; }
+
+.flow-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.flow-list li {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.6rem;
+}
